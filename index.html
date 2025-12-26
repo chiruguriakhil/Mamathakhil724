@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Forever Mamatha</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#0b0b0b;color:#fff;overflow:hidden}
+.page{
+  position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:30px;text-align:center;opacity:0;transform:scale(1.05);
+  transition:opacity .8s ease, transform .8s ease;pointer-events:none
+}
+.page.active{opacity:1;transform:scale(1);pointer-events:auto}
+button{
+  padding:16px 36px;margin:12px;font-size:18px;border:none;border-radius:14px;
+  background:linear-gradient(135deg,#ff2f92,#ff7eb3);color:#fff;cursor:pointer
+}
+.secondary{background:#222;border:1px solid #555}
+.glow{box-shadow:0 0 18px #ff2f92,0 0 36px #ff7eb3}
+.big{font-size:8vw;font-weight:700;color:#ff5fa2}
+.paragraph{
+  max-width:900px;font-size:1.7rem;line-height:1.8;
+  background:linear-gradient(90deg,#ff9ad5,#ffd6ea,#ff9ad5);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent
+}
+.small{opacity:.85}
+
+/* HEART */
+.heart-wrap{position:relative;width:180px;height:160px;margin:20px}
+.heart{
+  position:absolute;width:90px;height:140px;background:#ff2f92;border-radius:90px 90px 0 0;
+  transform:rotate(-45deg);left:45px;top:10px;transition:all 1s ease;
+}
+.heart:after{
+  content:'';position:absolute;width:90px;height:140px;background:#ff2f92;
+  border-radius:90px 90px 0 0;transform:rotate(90deg);left:45px;top:0
+}
+.glow-bg{
+  position:absolute;inset:-20px;border-radius:50%;
+  background:radial-gradient(circle,#ffb34755,transparent 70%);
+  opacity:0;transition:opacity 1s ease
+}
+.open{transform:rotate(-45deg) scale(1.2)}
+.gold{background:linear-gradient(#ffd700,#ffb700)}
+.gold:after{background:linear-gradient(#ffd700,#ffb700)}
+.pulse{animation:pulse 1s infinite}
+@keyframes pulse{
+  0%{transform:rotate(-45deg) scale(1.2)}
+  50%{transform:rotate(-45deg) scale(1.35)}
+  100%{transform:rotate(-45deg) scale(1.2)}
+}
+.crack:before{
+  content:'';position:absolute;left:50%;top:0;width:2px;height:100%;
+  background:#fff;opacity:.7
+}
+
+/* CAKE */
+#cake{font-size:160px;transition:opacity .6s ease, transform .6s ease}
+#cake.eat{opacity:0;transform:scale(.7)}
+
+/* EMOJI */
+.emoji{position:fixed;top:-40px;font-size:32px;animation:fall 3s linear forwards}
+@keyframes fall{to{top:110vh;opacity:0}}
+</style>
+</head>
+<body>
+
+<div id="p1" class="page active">
+  <h2>Are you Mamatha? 💖</h2>
+  <button onclick="go('p2')">Yes</button>
+  <button class="secondary" onclick="msg('Muskoni Yes Nokku 😊')">No</button>
+  <p id="msg"></p>
+</div>
+
+<div id="p2" class="page">
+  <div class="big">Happy Birthday<br>Naa Mamatha 🎂❤️</div>
+  <p class="small">God’s most beautiful gift ✝️</p>
+  <button class="glow" onclick="go('p3')">Continue</button>
+</div>
+
+<div id="p3" class="page">
+  <h2>Your Cake 🎂</h2>
+  <p class="small">Tap the cake to eat</p>
+  <div id="cake" onclick="eatCake()">🎂</div>
+  <p class="small">Pieces eaten: <span id="c">0</span>/7</p>
+</div>
+
+<div id="p3q" class="page">
+  <div id="cakeQuote" class="paragraph"></div>
+  <button class="glow" onclick="nextCake()">Next</button>
+</div>
+
+<div id="agent" class="page">
+  <h2>Akhil’s Heart Agent ❤️</h2>
+  <div class="heart-wrap">
+    <div id="glowbg" class="glow-bg"></div>
+    <div id="heart" class="heart open"></div>
+  </div>
+  <p class="small">Answer honestly to open his heart</p>
+  <div id="aq" class="paragraph"></div>
+  <div id="opts"></div>
+  <p id="ae" class="small"></p>
+</div>
+
+<div id="p4" class="page">
+  <h2>Password 🔒</h2>
+  <input id="pwd" type="password" style="padding:12px;font-size:18px">
+  <button class="glow" onclick="checkPwd()">Continue</button>
+  <p id="pe"></p>
+</div>
+
+<div id="p5" class="page">
+  <h2>Shower Me With Love 💖</h2>
+  <button class="glow" onclick="nextLove()">Show Love</button>
+  <div id="lq" class="paragraph"></div>
+  <p class="small"><span id="lc">0</span>/24</p>
+</div>
+
+<div id="p6" class="page">
+  <h2>My Heart, My Prayer, My Everything 💌</h2>
+  <div class="paragraph">
+    Mamatha… my love… my life… my everything.<br><br>
+    I love you more than myself, more than this entire world 🌍.
+    October 11 was the day God silently wrote our destiny together.
+    Your birthday is the day heaven decided to bless my life with you.<br><br>
+    Sometimes I get scared… scared of losing you…
+    because my heart beats only for you, and only with you.<br><br>
+    <strong>My Prayer ✝️</strong><br>
+    Lord Jesus, please hold Mamatha close to Your heart.
+    Protect her mind, heal her wounds, guide her steps,
+    and keep us united till our last breath. Amen 🙏
+  </div>
+  <button class="glow" onclick="go('p7')">Do You Love Me More Than Yourself?</button>
+</div>
+
+<div id="p7" class="page">
+  <h2>From My Deepest Heart ❤️</h2>
+  <div class="paragraph">
+    I am truly blessed to have you in my life.
+    I thank God every day, every night, every minute, and every second for you.
+    I promise you with all my heart — I will never ever cheat you, not in thoughts, not in words, not in actions.<br><br>
+    I know I get jealous when you talk to others, even brothers,
+    not because I doubt you, but because I love you so deeply that my heart wants only you.
+    I want to live a quiet, lonely life with just you beside me,
+    I don’t know why I am like this — I only know it is love.<br><br>
+    If you ever want to leave me, please don’t hurt me slowly…
+    just leave me completely — because my heart cannot survive halfway love.
+    If you want me to succeed, stand with me as my wife,
+    not just as a girlfriend, but as my life partner until my last breath.<br><br>
+    If there is anything I ever did that hurt you,
+    please forgive me 🥺
+    I love you… I love you so much…
+    I love you more than yourself ra,
+    naa mudhula pellaaama 💕😘😘😘💕🫂😘
+  </div>
+</div>
+
+<script>
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  setTimeout(()=>document.getElementById(id).classList.add('active'),20);
+}
+function msg(t){document.getElementById('msg').innerText=t}
+
+/* Cake */
+const cakeQuotes=[
+`Happy birthday my love.
+God blessed this day by giving you life.
+You are my miracle ✝️❤️`,
+`October 11 changed everything.
+God joined our souls that day.
+My heart found home ♾️`,
+`Your birthday added light to this world.
+That light fills my life.
+I am blessed 🙏`,
+`Calling you my wife is my pride.
+God wrote our love.
+I cherish you 💍✝️`,
+`Your smile heals my heart.
+Your love gives meaning.
+Happy birthday 😊`,
+`May God protect you always.
+May our love stay holy.
+Forever together ✝️`,
+`This cake will end today.
+But our love never will.
+It is eternal ♾️`
+];
+let ci=0,ce=0;
+function eatCake(){
+  if(ce>=7)return;
+  document.getElementById('cake').classList.add('eat');
+  setTimeout(()=>{
+    document.getElementById('cakeQuote').innerText=cakeQuotes[ci];
+    go('p3q');
+  },500);
+}
+function nextCake(){
+  ce++;ci++;
+  document.getElementById('c').innerText=ce;
+  document.getElementById('cake').classList.remove('eat');
+  if(ce>=7){initAgent();go('agent')}else{go('p3')}
+}
+
+/* AGENT */
+const agentQs=[
+ {q:'Who fell in love first?', type:'choice', options:['Akhil','Mamatha'], correct:'Mamatha'},
+ {q:'Do you love Akhil more than yourself?', type:'yn', correct:'Yes'},
+ {q:'Do you accept all boys as your brothers?', type:'yn', correct:'Yes'},
+ {q:'Do you accept Akhil as your husband?', type:'yn', correct:'Yes'},
+ {q:'Will you stand for Akhil’s love always?', type:'yn', correct:'Yes'},
+ {q:'Will you keep Akhil above others?', type:'yn', correct:'Yes'},
+ {q:'Would you live with Akhil lifelong?', type:'yn', correct:'Yes'}
+];
+let qi=0;
+function initAgent(){
+  qi=0;
+  document.getElementById('glowbg').style.opacity=1;
+  renderQ();
+}
+function renderQ(){
+  const q=agentQs[qi];
+  document.getElementById('aq').innerText=q.q;
+  const o=document.getElementById('opts'); o.innerHTML='';
+  if(q.type==='choice'){
+    q.options.forEach(v=>{
+      const b=document.createElement('button');
+      b.textContent=v;
+      b.onclick=()=>checkAgent(v);
+      o.appendChild(b);
+    });
+  }else{
+    ['Yes','No'].forEach(v=>{
+      const b=document.createElement('button');
+      b.textContent=v;
+      b.onclick=()=>checkAgent(v);
+      o.appendChild(b);
+    });
+  }
+  document.getElementById('ae').innerText='';
+}
+function checkAgent(ans){
+  const h=document.getElementById('heart');
+  if(ans!==agentQs[qi].correct){
+    document.getElementById('ae').innerText='Wrong answer ❤️ Try again';
+    return;
+  }
+  h.classList.add('pulse');
+  setTimeout(()=>h.classList.remove('pulse'),800);
+  qi++;
+  if(qi>=agentQs.length){
+    h.classList.add('gold','crack');
+    setTimeout(()=>go('p4'),1200);
+  }else{renderQ()}
+}
+
+/* Password */
+function checkPwd(){
+  if(document.getElementById('pwd').value==='724'){go('p5')}
+  else{document.getElementById('pe').innerText='Wrong password 😢'}
+}
+
+/* LOVE */
+const loves=[
+`My love for you has no beginning and no end.
+It flows through my soul like a prayer.
+You are my forever gift from God ✝️❤️`,
+`Every time I think of you, my heart trembles.
+Because loving you is both my strength and my fear.
+I cannot imagine life without you 💔❤️`,
+`If the whole world turns against me,
+I will still stand with you.
+Because God taught me love through you ✝️`,
+`You are not just my love,
+you are my home.
+My heart knows peace only with you 🫂`,
+`Sometimes I cry silently,
+not because of pain,
+but because I love you too deeply 😢❤️`,
+`I don’t want a perfect life.
+I just want a life with you.
+That is my only dream 💖`,
+`If you ever leave me,
+my heart will break into pieces.
+Because my soul lives in you 💔`,
+`God heard every prayer I prayed,
+and answered them by giving you to me.
+You are my miracle ✝️🙏`,
+`I promise to love you even on days
+when words fail me.
+My heart will still choose you ♾️`,
+`You are the reason I believe in destiny.
+The reason I trust God.
+The reason I smile ❤️`,
+`My love is not temporary.
+It is written in my blood,
+sealed by my soul ✝️`,
+`Even if I lose everything,
+as long as I have you,
+I am rich beyond imagination 🌍❤️`,
+`You are my weakness,
+but also my greatest strength.
+I surrender my heart to you 💞`,
+`I fear one thing only —
+a life without you.
+That fear shows how deeply I love you 😭`,
+`Every tear I shed for you
+is a proof of my devotion.
+My love is pure 💧❤️`,
+`You are my prayer before sleep,
+and my thought when I wake.
+I live for you 🙏`,
+`If loving you is a sin,
+I would still choose it,
+because my heart knows only you 💔`,
+`God is witness to my love.
+He sees my heart,
+and knows my intentions ✝️`,
+`My heart beats your name.
+My soul calls for you.
+My life belongs to you 💓`,
+`Please never leave me.
+I don’t know how to survive
+without your love 😢`,
+`I don’t want anyone else.
+I don’t need anything else.
+I just need you 💖`,
+`You are not replaceable.
+Not today, not ever.
+You are my forever ♾️`,
+`If love could cry,
+it would cry your name.
+That is how deeply I love you 😭❤️`,
+`No matter what happens,
+I will love you till my last breath.
+This is my oath before God ✝️`
+];
+let li=0;
+function nextLove(){
+  document.getElementById('lq').innerText=loves[li];
+  document.getElementById('lc').innerText=li+1;
+  for(let i=0;i<18;i++){
+    let e=document.createElement('div');
+    e.className='emoji';
+    e.innerText=['💖','😘','🫂','💋'][Math.floor(Math.random()*4)];
+    e.style.left=Math.random()*100+'vw';
+    document.body.appendChild(e);
+    setTimeout(()=>e.remove(),3000);
+  }
+  li++;
+  if(li>=24){setTimeout(()=>go('p6'),1200)}
+}
+</script>
+</body>
+</html>
